@@ -4,8 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f5f6f2">
-    <meta name="description" content="Українська інтерактивна лабораторія вищої математики: калькулятор, графіки функцій і зрозумілі уроки.">
-    <title>Математика просто — лабораторія вищої математики</title>
+    <meta name="description" content="Українська математична лабораторія для 1–11 класів і вищої математики: приклади, тести, калькулятор і графіки.">
+    <title>Математика просто — школа й вища математика</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%231c6555'/%3E%3Ctext x='50' y='70' text-anchor='middle' font-size='64' fill='white' font-family='sans-serif'%3E∑%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="style.css">
     <script src="app.js" defer></script>
@@ -28,10 +28,10 @@
       <section class="hero page-width" id="home">
         <div class="hero-copy">
           <div class="eyebrow"><span class="status-dot"></span> ТВОЯ МАТЕМАТИЧНА ЛАБОРАТОРІЯ</div>
-          <h1>Вища математика.<br><span>Нарешті зрозуміло.</span></h1>
-          <p>Досліджуй формули, будуй графіки та вивчай складні теми у своєму темпі — без страху й зайвої складності.</p>
+          <h1>Математика.<br><span>Зрозуміло в кожному класі.</span></h1>
+          <p>Від перших прикладів до вищої математики: вчи теми за класами, дивись розв’язання та перевіряй себе тестами.</p>
           <div class="hero-actions">
-            <a class="button button-dark" href="#learn">Дослідити теми <span>↓</span></a>
+            <a class="button button-dark" href="#learn">Обрати свій клас <span>↓</span></a>
             <a class="text-link" href="#calculator"><span class="play-icon">▶</span> Спробувати калькулятор</a>
           </div>
           <div class="hero-note"><span class="note-avatars">∞ π ∫</span> Для тих, хто хоче зрозуміти, а не просто завчити</div>
@@ -69,35 +69,11 @@
 
       <section class="learning-section page-width" id="learn">
         <div class="section-heading">
-          <div><div class="eyebrow">МАРШРУТ НАВЧАННЯ</div><h2>Великі ідеї —<br><span>маленькими кроками.</span></h2></div>
-          <p>Обирай тему, читай просте пояснення<br>та перевіряй усе на прикладах.</p>
+          <div><div class="eyebrow">НАВЧАЛЬНІ ВКЛАДКИ</div><h2>Обери клас —<br><span>і вчися у своєму темпі.</span></h2></div>
+          <p>У кожному класі є коротке пояснення,<br>розібраний приклад і тест для практики.</p>
         </div>
-        <div class="topic-grid">
-          <article class="topic-card topic-mint">
-            <div class="card-top"><span class="topic-number">01 / АНАЛІЗ</span><span class="card-symbol">↗</span></div>
-            <div class="topic-illustration derivative-art"><span>f′(x)</span><svg viewBox="0 0 180 72" aria-hidden="true"><path d="M4 62 C42 60 49 15 89 20 S134 66 176 7"/><path d="M8 62 L171 12" class="tangent"/></svg></div>
-            <h3>Похідна</h3><p>Як швидко змінюється функція? Похідна покаже нахил графіка в кожній точці.</p>
-            <button class="learn-link" data-topic="derivative">Відкрити тему <span>→</span></button>
-          </article>
-          <article class="topic-card topic-cream">
-            <div class="card-top"><span class="topic-number">02 / АНАЛІЗ</span><span class="card-symbol">↗</span></div>
-            <div class="topic-illustration integral-art"><span>∫</span><svg viewBox="0 0 180 72" aria-hidden="true"><path d="M5 56 C35 53 48 10 84 19 S132 62 176 12"/><path d="M45 72V39M45 39H137M137 39V72Z" class="integral-fill"/></svg></div>
-            <h3>Інтеграл</h3><p>Площа під кривою, накопичена відстань і обернена дія до похідної.</p>
-            <button class="learn-link" data-topic="integral">Відкрити тему <span>→</span></button>
-          </article>
-          <article class="topic-card topic-lilac">
-            <div class="card-top"><span class="topic-number">03 / АЛГЕБРА</span><span class="card-symbol">↗</span></div>
-            <div class="topic-illustration vector-art"><span>v⃗</span><div class="vector-plane"><i></i><b></b><em></em></div></div>
-            <h3>Вектори й матриці</h3><p>Напрям, величина та перетворення, що допомагають описати простір.</p>
-            <button class="learn-link" data-topic="vectors">Відкрити тему <span>→</span></button>
-          </article>
-          <article class="topic-card topic-blue">
-            <div class="card-top"><span class="topic-number">04 / ГЕОМЕТРІЯ</span><span class="card-symbol">↗</span></div>
-            <div class="topic-illustration limits-art"><span>lim</span><svg viewBox="0 0 180 72" aria-hidden="true"><path d="M4 62 C44 61 46 58 66 53 S98 28 116 22 S149 18 176 18"/><path d="M137 8V68" class="limit-line"/><circle cx="137" cy="18" r="4"/></svg></div>
-            <h3>Границі</h3><p>Що відбувається з функцією, коли x наближається до певного числа?</p>
-            <button class="learn-link" data-topic="limits">Відкрити тему <span>→</span></button>
-          </article>
-        </div>
+        <div class="curriculum-tabs" id="curriculum-tabs" role="tablist" aria-label="Класи та курси математики"></div>
+        <div class="curriculum-panel" id="curriculum-panel" role="tabpanel" tabindex="0" aria-live="polite"></div>
       </section>
 
       <section class="tools-section page-width" id="calculator">
@@ -112,7 +88,8 @@
           <div class="calc-screen"><div class="calc-expression" id="calc-expression" aria-live="polite">Спробуй, наприклад, sin(π / 2)</div><div class="calc-result" id="calc-result">0</div></div>
           <div class="calc-keys" aria-label="Клавіші калькулятора">
             <button class="key key-soft" data-value="sin(">sin</button><button class="key key-soft" data-value="cos(">cos</button><button class="key key-soft" data-value="tan(">tan</button><button class="key key-soft" data-value="sqrt(">√</button><button class="key key-clear" data-action="clear">AC</button>
-            <button class="key key-soft" data-value="ln(">ln</button><button class="key key-soft" data-value="log(">log</button><button class="key key-soft" data-value="π">π</button><button class="key key-soft" data-value="^">xʸ</button><button class="key key-clear" data-action="backspace">⌫</button>
+            <button class="key key-soft" data-value="asin(">sin⁻¹</button><button class="key key-soft" data-value="acos(">cos⁻¹</button><button class="key key-soft" data-value="atan(">tan⁻¹</button><button class="key key-soft" data-value="exp(">eˣ</button><button class="key key-clear" data-action="backspace">⌫</button>
+            <button class="key key-soft" data-value="ln(">ln</button><button class="key key-soft" data-value="log(">log</button><button class="key key-soft" data-value="abs(">abs</button><button class="key key-soft" data-value="π">π</button><button class="key key-soft" data-value="^">xʸ</button>
             <button class="key" data-value="7">7</button><button class="key" data-value="8">8</button><button class="key" data-value="9">9</button><button class="key key-operator" data-value="÷">÷</button><button class="key" data-value="(">(</button>
             <button class="key" data-value="4">4</button><button class="key" data-value="5">5</button><button class="key" data-value="6">6</button><button class="key key-operator" data-value="×">×</button><button class="key" data-value=")">)</button>
             <button class="key" data-value="1">1</button><button class="key" data-value="2">2</button><button class="key" data-value="3">3</button><button class="key key-operator" data-value="−">−</button><button class="key" data-value="e">e</button>
@@ -130,9 +107,9 @@
           <form id="graph-form" class="graph-form">
             <label for="function-input">Функція y =</label>
             <div class="graph-input-row"><input id="function-input" type="text" value="sin(x)" autocomplete="off" spellcheck="false" aria-describedby="graph-hint"><button type="submit" class="button button-dark">Побудувати <span>↗</span></button></div>
-            <small id="graph-hint">Степінь записуй через ^, наприклад x^2. На англійській розкладці ^ — це Shift+6. Також працюють sin(x), cos(x), sqrt(x), π; кути — у радіанах.</small>
+            <small id="graph-hint">Степінь записуй через ^, наприклад x^2. Працюють sin, cos, tan, sqrt, abs, exp, ln, log, asin, acos, atan, floor, ceil, round; кути — у радіанах.</small>
             <div class="graph-error" id="graph-error" role="status"></div>
-            <div class="graph-examples"><span>Спробуй:</span><button type="button" data-function="x^2 / 4">x² / 4</button><button type="button" data-function="cos(x)">cos(x)</button><button type="button" data-function="sin(x) * 2">2 sin(x)</button></div>
+            <div class="graph-examples"><span>Спробуй:</span><button type="button" data-function="x^2 / 4">x² / 4</button><button type="button" data-function="cos(x)">cos(x)</button><button type="button" data-function="sqrt(abs(x))">√|x|</button><button type="button" data-function="exp(x / 3)">eˣ⁄³</button></div>
           </form>
         </div>
         <div class="graph-card"><div class="graph-card-head"><span>ГРАФІК ФУНКЦІЇ</span><span class="live-pill"><i></i> ЖИВИЙ</span></div><canvas id="function-graph" aria-label="Графік введеної функції"></canvas><div class="graph-card-foot"><span>← x →</span><span id="graph-label">y = sin(x)</span><span>↑ y</span></div></div>
