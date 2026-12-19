@@ -310,6 +310,186 @@ document.querySelector(".graph-examples").addEventListener("click", (event) => {
 window.addEventListener("resize", () => updateGraph(graphInput.value));
 updateGraph(graphInput.value);
 
+const subjectCatalog = {
+  all: { title: "Усі теми", intro: "Найважливіші теми для обраного класу.", example: "" },
+  arithmetic: { title: "Арифметика", intro: "Числа, дії, дроби, відсотки та практичні обчислення.", example: "" },
+  algebra: { title: "Алгебра", intro: "Числові вирази, змінні, рівняння, нерівності та формули.", example: "" },
+  geometry: { title: "Геометрія", intro: "Фігури, довжини, кути, площа, периметр і просторові фігури.", example: "" },
+  trigonometry: { title: "Тригонометрія", intro: "Синус, косинус, тангенс, кути й тригонометричні тотожності.", example: "" },
+  functions: { title: "Функції", intro: "Лінійні, квадратні, степеневі, показникові та тригонометричні функції.", example: "" },
+  probability: { title: "Ймовірність і статистика", intro: "Ймовірність подій, середні значення, діаграми й аналіз даних.", example: "" },
+  analysis: { title: "Математичний аналіз", intro: "Границі, похідні, первісні та інтеграли.", example: "" },
+};
+
+function gradeNumber(lesson) {
+  if (lesson.id === "higher") return 12;
+  return Number(lesson.id.replace("grade-", ""));
+}
+
+function subjectQuestions(subject, grade) {
+  const n = gradeNumber(grade);
+  if (n <= 2) {
+    if (subject === "arithmetic") return [
+      { q: "Скільки буде 24 + 36?", options: ["60", "50", "62"], answer: 0, why: "24 + 36 = 60." },
+      { q: "Скільки буде 81 − 27?", options: ["54", "64", "53"], answer: 0, why: "81 − 27 = 54." },
+      { q: "Яке число між 49 і 51?", options: ["50", "48", "52"], answer: 0, why: "Між 49 і 51 стоїть число 50." },
+      { q: "Скільки буде 45 + 15 − 20?", options: ["40", "30", "50"], answer: 0, why: "45 + 15 = 60, потім 60 − 20 = 40." },
+      { q: "Знайди невідоме: 38 + □ = 65.", options: ["27", "37", "33"], answer: 0, why: "65 − 38 = 27." },
+      { q: "Скільки десятків у числі 73?", options: ["7", "3", "70"], answer: 0, why: "Перша цифра зліва показує кількість десятків." },
+      { q: "Скільки одиниць у числі 73?", options: ["3", "7", "73"], answer: 0, why: "Остання цифра показує кількість одиниць." },
+      { q: "Яке число більше: 67 чи 76?", options: ["76", "67", "Однакові"], answer: 0, why: "У 76 більше десятків." },
+      { q: "Скільки копійок у 2 гривнях?", options: ["200", "20", "2000"], answer: 0, why: "1 гривня = 100 копійок, тому 2 гривні = 200 копійок." },
+      { q: "Скільки хвилин у півгодини?", options: ["30", "60", "15"], answer: 0, why: "Півгодини — це 30 хвилин." },
+    ];
+    if (subject === "algebra") return [
+      { q: "Знайди □: □ + 9 = 15.", options: ["6", "24", "5"], answer: 0, why: "15 − 9 = 6." },
+      { q: "Знайди □: 20 − □ = 12.", options: ["8", "32", "6"], answer: 0, why: "20 − 12 = 8." },
+      { q: "Скільки буде 14 + □ = 30?", options: ["16", "44", "14"], answer: 0, why: "30 − 14 = 16." },
+      { q: "Спрости запис: 10 + 10 + 5.", options: ["25", "20", "15"], answer: 0, why: "Додаємо послідовно: 10 + 10 + 5 = 25." },
+      { q: "Яке число зробить рівність 47 − □ = 40 правильною?", options: ["7", "87", "3"], answer: 0, why: "47 − 40 = 7." },
+      { q: "Знайди □: 12 + □ = 19.", options: ["7", "31", "6"], answer: 0, why: "19 − 12 = 7." },
+      { q: "Яке число на 5 більше за 13?", options: ["18", "8", "15"], answer: 0, why: "13 + 5 = 18." },
+      { q: "Яке число на 8 менше за 24?", options: ["16", "32", "18"], answer: 0, why: "24 − 8 = 16." },
+      { q: "Розв’яжи: □ + 20 = 55.", options: ["35", "75", "25"], answer: 0, why: "55 − 20 = 35." },
+      { q: "Розв’яжи: 80 − □ = 62.", options: ["18", "142", "28"], answer: 0, why: "80 − 62 = 18." },
+    ];
+  }
+
+  if (subject === "trigonometry" && n <= 6) return [
+    { q: "Скільки градусів у прямому куті?", options: ["90°", "180°", "360°"], answer: 0, why: "Прямий кут дорівнює 90°." },
+    { q: "Скільки градусів у розгорнутому куті?", options: ["180°", "90°", "360°"], answer: 0, why: "Розгорнутий кут дорівнює 180°." },
+    { q: "Який кут гострий?", options: ["Менший за 90°", "Рівний 90°", "Більший за 180°"], answer: 0, why: "Гострий кут менший за прямий." },
+    { q: "Який кут тупий?", options: ["Більший за 90° і менший за 180°", "Менший за 90°", "Рівний 90°"], answer: 0, why: "Тупий кут лежить між прямим і розгорнутим." },
+    { q: "Скільки мірних променів утворюють кут?", options: ["Два", "Один", "Три"], answer: 0, why: "Кут утворюють два промені зі спільною вершиною." },
+    { q: "Який кут має 360°?", options: ["Повний", "Прямий", "Гострий"], answer: 0, why: "Повний кут дорівнює 360°." },
+    { q: "У якій одиниці вимірюють кути?", options: ["У градусах", "У метрах", "У літрах"], answer: 0, why: "Кути вимірюють у градусах або радіанах." },
+    { q: "Чому дорівнює половина прямого кута?", options: ["45°", "30°", "60°"], answer: 0, why: "90° ÷ 2 = 45°." },
+    { q: "Скільки прямих кутів у розгорнутому куті?", options: ["2", "1", "4"], answer: 0, why: "Два кути по 90° утворюють 180°." },
+    { q: "Який кут найменший із 25°, 90° і 120°?", options: ["25°", "90°", "120°"], answer: 0, why: "25 менше за 90 і 120." },
+  ];
+  if (subject === "probability" && n <= 4) return [
+    { q: "Що означає подія «вона неможлива»?", options: ["Ніколи не відбувається", "Завжди відбувається", "Іноді відбувається"], answer: 0, why: "Можливий один варіант, а неможливий — жодного." },
+    { q: "На монеті є орел і решка. Скільки варіантів?", options: ["2", "1", "4"], answer: 0, why: "Монета може впасти орлом або решкою." },
+    { q: "У мішку 1 червона й 1 синя кулька. Червона й синя рівноможливі?", options: ["Так", "Ні", "Неможливо"], answer: 0, why: "Кульок однакова кількість." },
+    { q: "Ймовірність неможливої події:", options: ["0", "1", "1/2"], answer: 0, why: "Нуль означає повну неможливість." },
+    { q: "Ймовірність достовірної події:", options: ["1", "0", "1/2"], answer: 0, why: "Одиниця означає повну достовірність." },
+    { q: "Скільки парних чисел серед 1 і 2?", options: ["1", "2", "0"], answer: 0, why: "Серед чисел 1 і 2 парне лише 2." },
+    { q: "На кубику є шість чисел. Скільки шансів на 6?", options: ["Один із шести", "Один із двох", "Шість із шести"], answer: 0, why: "Лише одна грань позначена числом 6." },
+    { q: "Середнє чисел 2 і 4?", options: ["3", "6", "2"], answer: 0, why: "(2 + 4) / 2 = 3." },
+    { q: "Яке число найчастіше в наборі 2, 2, 5?", options: ["2", "5", "3"], answer: 0, why: "Двійка зустрічається двічі." },
+    { q: "Скільки можливих результатів є в підкиданні монети?", options: ["2", "1", "6"], answer: 0, why: "Орел або решка." },
+  ];
+  if (subject === "functions" && n <= 6) return [
+    { q: "Що таке функція?", options: ["Правило, що однозначно ставить y у відповідність x", "Тільки фігура", "Сума кутів"], answer: 0, why: "Функція кожному значенню x ставить у відповідність одне y." },
+    { q: "У таблиці x: 1, 2; y: 3, 4. Який y для x = 2?", options: ["4", "3", "2"], answer: 0, why: "У таблиці значенню x = 2 відповідає y = 4." },
+    { q: "Яке значення y = x + 2 при x = 5?", options: ["7", "3", "10"], answer: 0, why: "Підставляємо x = 5: 5 + 2 = 7." },
+    { q: "Як називають горизонтальну вісь координат?", options: ["Вісь x", "Вісь y", "Вісь z"], answer: 0, why: "Горизонтальна вісь має позначення x." },
+    { q: "Як називають вертикальну вісь координат?", options: ["Вісь y", "Вісь x", "Вісь a"], answer: 0, why: "Вертикальна вісь має позначення y." },
+    { q: "Які координати має початок координат?", options: ["(0, 0)", "(1, 1)", "(0, 1)"], answer: 0, why: "Обидві координати початку дорівнюють нулю." },
+    { q: "Знайди y = 3x при x = 4.", options: ["12", "7", "1"], answer: 0, why: "3 × 4 = 12." },
+    { q: "Скільки y відповідає одному x у функції?", options: ["Одне", "Два", "Безліч"], answer: 0, why: "Це означення функції: одне значення y для одного x." },
+    { q: "Які координати має точка на осі x?", options: ["(a, 0)", "(0, b)", "(a, b)"], answer: 0, why: "На осі x друга координата дорівнює нулю." },
+    { q: "Які координати має точка на осі y?", options: ["(0, b)", "(a, 0)", "(a, b)"], answer: 0, why: "На осі y перша координата дорівнює нулю." },
+  ];
+  if (subject === "analysis" && n <= 8) return [
+    { q: "Що показує похідна?", options: ["Швидкість зміни", "Кількість сторін", "Суму чисел"], answer: 0, why: "Похідна показує, як швидко змінюється функція." },
+    { q: "Що показує інтеграл геометрично?", options: ["Накопичену площу", "Тільки довжину відрізка", "Кількість кутів"], answer: 0, why: "Визначений інтеграл пов’язаний із площею." },
+    { q: "Як називають обернену дію до похідної?", options: ["Інтегрування", "Ділення", "Округлення"], answer: 0, why: "Інтегрування — обернена процедура відносно диференціювання." },
+    { q: "Що відбувається з сталою при похідній?", options: ["Вона перетворюється на 0", "Збільшується", "Стає змінною"], answer: 0, why: "Похідна сталої дорівнює нулю." },
+    { q: "Який нахил має горизонтальна пряма?", options: ["0", "1", "Не існує"], answer: 0, why: "Горизонтальна пряма не піднімається й не спускається." },
+    { q: "Що означає «наближається до» у границях?", options: ["Значення стає дедалі ближчим", "Значення завжди рівне", "Число зникає"], answer: 0, why: "Границя описує наближення змінної." },
+    { q: "Чому дорівнює похідна x?", options: ["1", "x", "0"], answer: 0, why: "Зміна x на одиницю змінює x на одну одиницю." },
+    { q: "Яка похідна сталаї 7?", options: ["0", "7", "1"], answer: 0, why: "Стала не змінюється." },
+    { q: "Що є графічним змістом похідної?", options: ["Нахил дотичної", "Площа круга", "Довжина сторони"], answer: 0, why: "Похідна дорівнює нахилу дотичної в точці." },
+    { q: "Що є графічним змістом інтеграла?", options: ["Площа під графіком", "Нахил прямої", "Кількість точок"], answer: 0, why: "Визначений інтеграл пов’язаний із накопиченою площею." },
+  ];
+
+  if (subject === "algebra") return [
+    { q: "Спрости вираз 4x + 7x.", options: ["11x", "28x", "11x²"], answer: 0, why: "Додаємо коефіцієнти: 4 + 7 = 11." },
+    { q: "Розв’яжи: x + 9 = 16.", options: ["7", "25", "8"], answer: 0, why: "x = 16 − 9 = 7." },
+    { q: "Розв’яжи: 3x = 21.", options: ["7", "18", "24"], answer: 0, why: "Ділимо обидві частини на 3." },
+    { q: "Розкрий дужки: 2(a + 5).", options: ["2a + 10", "2a + 5", "a + 10"], answer: 0, why: "Множимо кожен доданок у дужках на 2." },
+    { q: "Спрости: 5y − 2y + y.", options: ["4y", "8y", "3y"], answer: 0, why: "Коефіцієнти 5 − 2 + 1 = 4." },
+    { q: "Знайди значення 3m − 2 при m = 4.", options: ["10", "14", "6"], answer: 0, why: "3 × 4 − 2 = 10." },
+    { q: "Розв’яжи: 2x − 6 = 0.", options: ["3", "6", "−3"], answer: 0, why: "2x = 6, тому x = 3." },
+    { q: "Чому дорівнює x² − 9 при x = 5?", options: ["16", "34", "25"], answer: 0, why: "25 − 9 = 16." },
+    { q: "Розв’яжи: x/4 = 5.", options: ["20", "9", "1"], answer: 0, why: "Множимо обидві частини на 4." },
+    { q: "Яке значення зробить 3x = 36 правильним?", options: ["12", "33", "108"], answer: 0, why: "36 ÷ 3 = 12." },
+  ];
+  if (subject === "geometry") return [
+    { q: "Скільки сторін має трикутник?", options: ["3", "4", "5"], answer: 0, why: "Трикутник має три сторони." },
+    { q: "Чому дорівнює периметр квадрата зі стороною 5 см?", options: ["20 см", "10 см", "25 см"], answer: 0, why: "P = 4 × 5 = 20 см." },
+    { q: "Площа прямокутника 6 см × 4 см дорівнює:", options: ["24 см²", "20 см²", "10 см²"], answer: 0, why: "Площа дорівнює добутку довжин сторін." },
+    { q: "Скільки градусів у прямому куті?", options: ["90°", "180°", "45°"], answer: 0, why: "Прямий кут дорівнює 90°." },
+    { q: "Скільки прямих кутів у прямокутнику?", options: ["4", "2", "8"], answer: 0, why: "У прямокутника чотири прямі кути." },
+    { q: "Яка довжина кола з радіусом r?", options: ["2πr", "πr²", "r²"], answer: 0, why: "Формула довжини кола — C = 2πr." },
+    { q: "Яка площа круга з радіусом r?", options: ["πr²", "2πr", "r²"], answer: 0, why: "Формула площі круга — S = πr²." },
+    { q: "Сума кутів трикутника дорівнює:", options: ["180°", "90°", "360°"], answer: 0, why: "Кути будь-якого трикутника в сумі дають 180°." },
+    { q: "Скільки ребер має куб?", options: ["12", "6", "8"], answer: 0, why: "У куба 12 ребер." },
+    { q: "Яка об’єм куба з ребром a?", options: ["a³", "3a", "a²"], answer: 0, why: "Об’єм куба дорівнює кубу довжини ребра." },
+  ];
+  if (subject === "trigonometry") return [
+    { q: "Чому дорівнює sin(30°)?", options: ["1/2", "√3/2", "1"], answer: 0, why: "Один із базових синусів кута." },
+    { q: "Чому дорівнює cos(60°)?", options: ["1/2", "√3/2", "1"], answer: 0, why: "cos(60°) = 1/2." },
+    { q: "Чому дорівнює tan(45°)?", options: ["1", "√2", "0"], answer: 0, why: "sin(45°)/cos(45°) = 1." },
+    { q: "Яка основна тотожність?", options: ["sin²x + cos²x = 1", "sin x + cos x = 1", "tan x = sin x + 1"], answer: 0, why: "Це основна тригонометрична тотожність." },
+    { q: "Чому дорівнює sin(90°)?", options: ["1", "0", "−1"], answer: 0, why: "Синус прямого кута дорівнює 1." },
+    { q: "Чому дорівнює cos(90°)?", options: ["0", "1", "−1"], answer: 0, why: "Косинус прямого кута дорівнює 0." },
+    { q: "Скільки градусів у π радіанах?", options: ["180°", "90°", "360°"], answer: 0, why: "π радіан дорівнює 180°." },
+    { q: "Чому дорівнює tan(x)?", options: ["sin(x)/cos(x)", "sin(x)+cos(x)", "cos(x)/sin(x)"], answer: 0, why: "Тангенс — відношення синуса до косинуса." },
+    { q: "Чому дорівнює sin(0)?", options: ["0", "1", "−1"], answer: 0, why: "Синус нуля дорівнює нулю." },
+    { q: "Чому дорівнює cos(0)?", options: ["1", "0", "−1"], answer: 0, why: "Косинус нуля дорівнює одиниці." },
+  ];
+  if (subject === "functions") return [
+    { q: "Знайди y = 2x + 1 при x = 3.", options: ["7", "5", "6"], answer: 0, why: "y = 2 × 3 + 1 = 7." },
+    { q: "Який нахил у y = 4x − 2?", options: ["4", "−2", "2"], answer: 0, why: "Коефіцієнт перед x — це нахил." },
+    { q: "Де перетинає вісь y пряма y = 3x + 5?", options: ["(0, 5)", "(5, 0)", "(0, 3)"], answer: 0, why: "При x = 0 отримуємо y = 5." },
+    { q: "Знайди f(2), якщо f(x) = x².", options: ["4", "2", "8"], answer: 0, why: "Підставляємо x = 2." },
+    { q: "Який графік має y = x²?", options: ["Парабола", "Пряма", "Коло"], answer: 0, why: "Квадратична функція утворює параболу." },
+    { q: "Який напрям гілок y = −x²?", options: ["Вниз", "Вгору", "Прямий"], answer: 0, why: "Старший коефіцієнт від’ємний." },
+    { q: "Знайди f(0), якщо f(x) = 5x − 7.", options: ["−7", "5", "0"], answer: 0, why: "Підставляємо x = 0." },
+    { q: "Яка область значень y = x²?", options: ["y ≥ 0", "y > 0", "Усі дійсні"], answer: 0, why: "Квадрат числа невід’ємний." },
+    { q: "Яка нульова точка y = x − 4?", options: ["x = 4", "x = −4", "x = 0"], answer: 0, why: "x − 4 = 0 при x = 4." },
+    { q: "Чи є y = 2x лінійною функцією?", options: ["Так", "Ні", "Не визначено"], answer: 0, why: "Вона має вигляд y = kx + b." },
+  ];
+  if (subject === "probability") return [
+    { q: "Ймовірність події — це число від:", options: ["0 до 1", "1 до 10", "−1 до 1"], answer: 0, why: "Ймовірність приймає значення від 0 до 1." },
+    { q: "Ймовірність неможливої події:", options: ["0", "1", "1/2"], answer: 0, why: "Вона ніколи не відбувається." },
+    { q: "Ймовірність достовірної події:", options: ["1", "0", "1/2"], answer: 0, why: "Вона відбувається завжди." },
+    { q: "Ймовірність випасти «орлом» на монеті:", options: ["1/2", "1", "1/4"], answer: 0, why: "Два рівно можливі результати." },
+    { q: "На кубику три парні грані з шести. Ймовірність парного:", options: ["1/2", "1/3", "2/3"], answer: 0, why: "3 сприятливі з 6 можливих." },
+    { q: "Середнє чисел 4 і 10:", options: ["7", "14", "6"], answer: 0, why: "(4 + 10) / 2 = 7." },
+    { q: "Мода — це:", options: ["Найчастіше значення", "Сума чисел", "Найменше значення"], answer: 0, why: "Мода зустрічається найчастіше." },
+    { q: "Медіана для 1, 3, 7:", options: ["3", "1", "7"], answer: 0, why: "Середнє впорядковане значення дорівнює 3." },
+    { q: "Скільки результатів у підкиданні кубика?", options: ["6", "3", "12"], answer: 0, why: "Кубик має шість граней." },
+    { q: "Ймовірність вийняти червону кульку з 2 червоних і 2 синіх:", options: ["1/2", "1/4", "2"], answer: 0, why: "2 сприятливі з 4 можливих." },
+  ];
+  if (subject === "analysis") return [
+    { q: "Чому дорівнює похідна x³?", options: ["3x²", "x²", "3x"], answer: 0, why: "(xⁿ)′ = nxⁿ⁻¹." },
+    { q: "Чому дорівнює похідна sin(x)?", options: ["cos(x)", "−cos(x)", "−sin(x)"], answer: 0, why: "Стандартне правило диференціювання." },
+    { q: "Чому дорівнює похідна ln(x)?", options: ["1/x", "x", "ln(x)"], answer: 0, why: "(ln x)′ = 1/x." },
+    { q: "Чому дорівнює ∫ 2x dx?", options: ["x² + C", "2x² + C", "x + C"], answer: 0, why: "Похідна x² дорівнює 2x." },
+    { q: "Чому дорівнює limₓ→0 sin(x)/x?", options: ["1", "0", "∞"], answer: 0, why: "Це перша чудова границя." },
+    { q: "Похідна сталої дорівнює:", options: ["0", "1", "Сталій"], answer: 0, why: "Стала не змінюється." },
+    { q: "Чому дорівнює ∫₀¹ 1 dx?", options: ["1", "0", "x"], answer: 0, why: "Довжина проміжку інтегрування дорівнює 1." },
+    { q: "Чому дорівнює похідна eˣ?", options: ["eˣ", "xeˣ", "1"], answer: 0, why: "Експонента є власною похідною." },
+    { q: "Що показує похідна графіку?", options: ["Швидкість зміни й нахил", "Лише площу", "Тільки периметр"], answer: 0, why: "Похідна описує миттєву швидкість і нахил дотичної." },
+    { q: "Що показує визначений інтеграл?", options: ["Накопичене значення або площу", "Координату вершини", "Кількість коренів"], answer: 0, why: "Визначений інтеграл накопичує значення функції." },
+  ];
+  return [
+    { q: "Скільки буде 18 + 22?", options: ["40", "36", "42"], answer: 0, why: "18 + 22 = 40." },
+    { q: "Скільки буде 90 − 35?", options: ["55", "65", "45"], answer: 0, why: "90 − 35 = 55." },
+    { q: "Яке число більше: 43 чи 34?", options: ["43", "34", "Однакові"], answer: 0, why: "У числі 43 десятків більше." },
+    { q: "Знайди невідоме: 25 + □ = 60.", options: ["35", "85", "30"], answer: 0, why: "60 − 25 = 35." },
+    { q: "Скільки десятків у 58?", options: ["5", "8", "50"], answer: 0, why: "Перша цифра 5 — це десятки." },
+    { q: "Скільки одиниць у 58?", options: ["8", "5", "58"], answer: 0, why: "Остання цифра 8 — це одиниці." },
+    { q: "Скільки буде 12 + 12?", options: ["24", "22", "26"], answer: 0, why: "12 + 12 = 24." },
+    { q: "Скільки буде 50 − 17?", options: ["33", "43", "27"], answer: 0, why: "50 − 17 = 33." },
+    { q: "Яке число попереднє до 30?", options: ["29", "31", "28"], answer: 0, why: "Попереднє число на одиницю менше." },
+    { q: "Яке число наступне після 79?", options: ["80", "78", "81"], answer: 0, why: "Наступне число більшає на одиницю." },
+  ];
+}
+
 const gradeLessons = [
   {
     id: "grade-1", tab: "1 клас", topic: "Додавання до 20",
@@ -549,29 +729,58 @@ gradeLessons.forEach((lesson) => {
 
 const curriculumTabs = document.querySelector("#curriculum-tabs");
 const curriculumPanel = document.querySelector("#curriculum-panel");
+const subjectTabs = document.querySelector("#subject-tabs");
 let activeLesson = gradeLessons[0];
+let activeGradeLesson = gradeLessons[0];
+let activeSubject = "all";
 const answeredQuestions = new Map();
 
+function subjectExamples(subject, lesson) {
+  const n = gradeNumber(lesson);
+  const examples = {
+    arithmetic: n <= 2 ? "27 + 35 = 62; 90 − 46 = 44" : n <= 6 ? "3/4 + 1/4 = 1; 25% від 80 = 20" : "a + b = b + a",
+    algebra: n <= 2 ? "□ + 9 = 15 → □ = 6" : n <= 6 ? "2x + 3 = 11 → x = 4" : n <= 9 ? "x² − 5x + 6 = 0 → x = 2 або x = 3" : "ax² + bx + c = 0",
+    geometry: n <= 4 ? "Прямокутник 5 см × 3 см: P = 16 см" : n <= 9 ? "Площа кола: S = πr²" : "Об’єм кулі: V = 4πr³/3",
+    trigonometry: n <= 6 ? "Прямий кут = 90°; розгорнутий = 180°" : n <= 9 ? "sin²x + cos²x = 1" : "sin(30°) = 1/2",
+    functions: n <= 6 ? "За таблицею кожному x відповідає одне y" : n <= 9 ? "y = 2x + 1; при x = 3: y = 7" : "y = ax² + bx + c",
+    probability: n <= 4 ? "Є 1 червона й 1 синя кулька: P(червона) = 1/2" : "Середнє: (4 + 10)/2 = 7",
+    analysis: n <= 8 ? "Вивчення змін і швидкості перед похідними" : n <= 11 ? "f(x) = x² → f′(x) = 2x" : "∫ x² dx = x³/3 + C",
+  };
+  return examples[subject] || lesson.example;
+}
+
 function renderLesson(lesson) {
-  activeLesson = lesson;
   answeredQuestions.clear();
+  let lessonToRender = lesson;
+  if (activeSubject !== "all") {
+    const subject = subjectCatalog[activeSubject];
+    lessonToRender = {
+      id: lesson.id,
+      tab: lesson.tab,
+      topic: `${subject.title} · ${lesson.tab}`,
+      intro: subject.intro,
+      example: subjectExamples(activeSubject, lesson),
+      questions: subjectQuestions(activeSubject, lesson),
+    };
+  }
+  activeLesson = lessonToRender;
   curriculumPanel.innerHTML = `
     <div class="curriculum-overview">
       <div class="curriculum-lesson">
-        <div class="eyebrow">${lesson.id === "higher" ? "ВИЩА МАТЕМАТИКА" : `НАВЧАЛЬНА ТЕМА · ${lesson.tab.toUpperCase()}`}</div>
-        <h3>${lesson.topic}</h3>
-        <p>${lesson.intro}</p>
+        <div class="eyebrow">${lessonToRender.id === "higher" ? "ВИЩА МАТЕМАТИКА" : `НАВЧАЛЬНА ТЕМА · ${lessonToRender.tab.toUpperCase()}`}</div>
+        <h3>${lessonToRender.topic}</h3>
+        <p>${lessonToRender.intro}</p>
       </div>
       <div class="worked-example">
         <span class="example-label">РОЗІБРАНИЙ ПРИКЛАД</span>
-        <p>${lesson.example}</p>
+        <p>${lessonToRender.example}</p>
       </div>
     </div>
     <div class="quiz-heading">
-      <div><div class="eyebrow">ПЕРЕВІР СЕБЕ</div><h3>Мінітест · ${lesson.questions.length} запитань</h3></div>
-      <span class="quiz-score" id="quiz-score">Правильно: 0 з ${lesson.questions.length}</span>
+      <div><div class="eyebrow">ПЕРЕВІР СЕБЕ</div><h3>Мінітест · ${lessonToRender.questions.length} запитань</h3></div>
+      <span class="quiz-score" id="quiz-score">Правильно: 0 з ${lessonToRender.questions.length}</span>
     </div>
-    <div class="quiz-grid">${lesson.questions.map((question, questionIndex) => `
+    <div class="quiz-grid">${lessonToRender.questions.map((question, questionIndex) => `
       <fieldset class="quiz-question" data-question="${questionIndex}">
         <legend>${questionIndex + 1}. ${question.q}</legend>
         <div class="quiz-options">${question.options.map((option, optionIndex) => `
@@ -584,6 +793,7 @@ function renderLesson(lesson) {
 
 function selectLesson(lesson, focusTab = false) {
   activeLesson = lesson;
+  activeGradeLesson = lesson;
   curriculumTabs.querySelectorAll('[role="tab"]').forEach((tab) => {
     const selected = tab.dataset.lesson === lesson.id;
     tab.setAttribute("aria-selected", String(selected));
@@ -598,6 +808,30 @@ curriculumTabs.innerHTML = gradeLessons.map((lesson, index) => `
   <button type="button" class="curriculum-tab" role="tab" id="tab-${lesson.id}" aria-selected="${index === 0}" aria-controls="curriculum-panel" tabindex="${index === 0 ? 0 : -1}" data-lesson="${lesson.id}">${lesson.tab}</button>
 `).join("");
 selectLesson(gradeLessons[0]);
+
+subjectTabs.addEventListener("click", (event) => {
+  const tab = event.target.closest("[data-subject]");
+  if (!tab) return;
+  activeSubject = tab.dataset.subject;
+  subjectTabs.querySelectorAll("[data-subject]").forEach((button) => {
+    const selected = button === tab;
+    button.setAttribute("aria-selected", String(selected));
+    button.tabIndex = selected ? 0 : -1;
+  });
+  renderLesson(activeGradeLesson);
+});
+
+subjectTabs.addEventListener("keydown", (event) => {
+  if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+  event.preventDefault();
+  const tabs = [...subjectTabs.querySelectorAll("[data-subject]")];
+  const currentIndex = tabs.findIndex((tab) => tab.dataset.subject === activeSubject);
+  const nextIndex = event.key === "Home" ? 0
+    : event.key === "End" ? tabs.length - 1
+      : (currentIndex + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+  tabs[nextIndex].click();
+  tabs[nextIndex].focus();
+});
 
 curriculumTabs.addEventListener("click", (event) => {
   const tab = event.target.closest('[role="tab"]');
