@@ -946,3 +946,81 @@ testPanel.addEventListener("click", (event) => {
   const score = [...testAnswers.values()].filter(Boolean).length;
   testPanel.querySelector("#test-score").textContent = `Правильно: ${score} з ${testLesson.questions.length}`;
 });
+
+const explainTopics = [
+  {
+    id: "fraction", name: "Дроби",
+    title: "Як додавати дроби",
+    intro: "Перш за все перевіряємо знаменники. Якщо вони однакові, додаємо лише чисельники.",
+    steps: ["Знайди знаменники", "Додай чисельники", "Скороти дріб, якщо можливо"],
+    example: "2/7 + 3/7", result: "5/7",
+    mistake: "Не додавай знаменники!",
+  },
+  {
+    id: "equation", name: "Рівняння",
+    title: "Як розв’язувати лінійне рівняння",
+    intro: "Мета — залишити невідоме одне в лівій частині й зробити однакові дії з обома частинами.",
+    steps: ["Перенеси відомі числа", "Спрости обидві частини", "Поділи на коефіцієнт"],
+    example: "3x + 5 = 17", result: "3x = 12 → x = 4",
+    mistake: "Не зміни лише одну частину рівняння!",
+  },
+  {
+    id: "perimeter", name: "Периметр",
+    title: "Як знайти периметр",
+    intro: "Периметр — це сума довжин усіх сторін фігури.",
+    steps: ["Запиши всі сторони", "Додай їх довжини", "Зазнач одиницю виміру"],
+    example: "Прямокутник: 3 см і 5 см", result: "P = 3 + 5 + 3 + 5 = 16 см",
+    mistake: "Не множ площею!",
+  },
+  {
+    id: "quadratic", name: "Квадратне рівняння",
+    title: "Як розв’язувати квадратне рівняння",
+    intro: "Спочатку знаходимо дискримінант, потім визначаємо кількість і значення коренів.",
+    steps: ["Знайди D = b² − 4ac", "Розглянь знак D", "Застосуй формулу коренів"],
+    example: "x² − 5x + 6 = 0", result: "D = 1 → x = 2; x = 3",
+    mistake: "Для D < 0 немає дійсних коренів.",
+  },
+  {
+    id: "graph", name: "Графіки",
+    title: "Як побудувати графік",
+    intro: "Для графіка беремо значення x, обчислюємо y і позначаємо точки на координатній площині.",
+    steps: ["Склади таблицю x і y", "Познач точки (x; y)", "З’єднай точки плавною лінією"],
+    example: "y = x² − 2", result: "(−2; 2), (0; −2), (2; 2)",
+    mistake: "Початок координат — це (0; 0).",
+  },
+  {
+    id: "derivative", name: "Похідна",
+    title: "Як знайти похідну",
+    intro: "Похідна показує, як швидко змінюється функція, і дорівнює нахилу дотичної.",
+    steps: ["Визнач тип виразу", "Застосуй правило похідної", "Спрости отриманий результат"],
+    example: "f(x) = x³", result: "f′(x) = 3x²",
+    mistake: "Правило степеня: показник множиться і зменшується на 1.",
+  },
+];
+
+const explainTabs = document.querySelector("#explain-topic-tabs");
+const explainPanel = document.querySelector("#explain-panel");
+
+function renderExplanation(topic) {
+  explainPanel.innerHTML = `
+    <div class="eyebrow">ПОКРОКОВЕ ПОЯСНЕННЯ</div>
+    <h3>${topic.title}</h3>
+    <p>${topic.intro}</p>
+    <div class="explain-steps">${topic.steps.map((step, index) => `
+      <article class="explain-step"><span>${index + 1}</span><h3>${step}</h3></article>`).join("")}</div>
+    <div class="explain-example">
+      <div><b>ПРИКЛАД</b><span>${topic.example}</span></div>
+      <div><b>РОЗВ’ЯЗАННЯ</b><span>${topic.result}</span></div>
+    </div>
+    <p class="explain-mistake"><b>Типова помилка:</b> ${topic.mistake}</p>`;
+}
+
+explainTabs.innerHTML = explainTopics.map((topic, index) => `<button type="button" class="explain-topic-tab ${index === 0 ? "is-active" : ""}" data-explain-topic="${topic.id}">${topic.name}</button>`).join("");
+renderExplanation(explainTopics[0]);
+
+explainTabs.addEventListener("click", (event) => {
+  const tab = event.target.closest("[data-explain-topic]");
+  if (!tab) return;
+  explainTabs.querySelectorAll(".explain-topic-tab").forEach((item) => item.classList.toggle("is-active", item === tab));
+  renderExplanation(explainTopics.find((topic) => topic.id === tab.dataset.explainTopic) || explainTopics[0]);
+});
