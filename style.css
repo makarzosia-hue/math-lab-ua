@@ -95,6 +95,10 @@ h1,h2{font-family:var(--display);letter-spacing:-2.3px}
 .subject-tab{flex:none;padding:9px 12px;border:0;border-bottom:2px solid transparent;background:transparent;color:#758178;font-size:10px;font-weight:700;white-space:nowrap}
 .subject-tab:hover{color:var(--green)}
 .subject-tab[aria-selected="true"]{border-bottom-color:var(--green);color:var(--green)}
+.daily-progress{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:16px;padding:13px 15px;border:1px solid #dde7df;border-radius:10px;background:#f7faf6}
+.daily-progress>div:first-child{display:flex;align-items:center;gap:9px}.daily-progress b,.daily-progress small{display:block}.daily-progress b{font-size:11px}.daily-progress small{margin-top:3px;font-size:9px;color:#78877e}
+.progress-mark{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:var(--green);color:white;font-size:11px}
+.progress-bar{width:160px;height:6px;border-radius:999px;background:#dfe8e0;overflow:hidden}.progress-bar i{display:block;width:0;height:100%;border-radius:999px;background:#79a982;transition:width .25s}
 .curriculum-tabs{display:flex;gap:7px;overflow-x:auto;padding:3px 2px 12px;scrollbar-width:thin;scrollbar-color:#c5d5c7 transparent}
 .curriculum-tab{flex:none;padding:10px 13px;border:1px solid #e1e8e1;border-radius:7px;background:white;color:#617168;font-size:10px;font-weight:600;transition:background .15s,color .15s,border-color .15s}
 .curriculum-tab:hover{border-color:#9bb9a2;color:var(--green)}
@@ -216,3 +220,4 @@ kbd{font:8px var(--mono);padding:2px 4px;border:1px solid #e1e6e1;border-radius:
 @media(max-width:380px){.hero-actions{gap:13px}.text-link{font-size:9px}.topic-grid{grid-template-columns:1fr}.topic-card{min-height:235px}.topic-illustration{height:75px}.tool-points{grid-template-columns:1fr}.calc-keys{gap:5px}.key{height:35px}.calc-foot{font-size:7px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 @media(max-width:650px){.explain-steps{grid-template-columns:1fr}.explain-example{grid-template-columns:1fr}.explain-topic-tabs{margin-right:-18px;padding-right:18px}.explain-panel{padding:17px}}
+@media(max-width:650px){.daily-progress{align-items:flex-start;flex-direction:column}.progress-bar{width:100%}}

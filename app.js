@@ -870,6 +870,7 @@ curriculumPanel.addEventListener("click", (event) => {
   feedback.classList.toggle("feedback-incorrect", !isCorrect);
   const correctCount = [...answeredQuestions.values()].filter(Boolean).length;
   curriculumPanel.querySelector("#quiz-score").textContent = `Правильно: ${correctCount} з ${activeLesson.questions.length}`;
+  updateDailyProgress(true);
 });
 
 const lessonDialog = document.querySelector("#lesson-dialog");
@@ -895,6 +896,31 @@ function openAppTab(name) {
 document.querySelectorAll("[data-app-tab]").forEach((tab) => {
   tab.addEventListener("click", () => openAppTab(tab.dataset.appTab));
 });
+
+document.querySelectorAll('a[href="#learn"], a[href="#calculator"], a[href="#graph"], a[href="#tests"], a[href="#explain"]').forEach((link) => {
+  link.addEventListener("click", (event) => {
+    const name = link.getAttribute("href").slice(1);
+    if (["learn", "calculator", "graph", "tests", "explain"].includes(name)) {
+      event.preventDefault();
+      openAppTab(name);
+    }
+  });
+});
+
+function updateDailyProgress(completed = false) {
+  const today = new Date().toLocaleDateString("sv-SE");
+  const key = `math-progress-${today}`;
+  let count = Number(localStorage.getItem(key) || 0);
+  if (completed) {
+    count += 1;
+    localStorage.setItem(key, String(count));
+  }
+  const progressText = document.querySelector("#progress-text");
+  const progressFill = document.querySelector("#progress-fill");
+  if (progressText) progressText.textContent = count ? `Виконано завдань: ${count}` : "Ще немає виконаних завдань";
+  if (progressFill) progressFill.style.width = `${Math.min(count * 10, 100)}%`;
+}
+updateDailyProgress();
 
 const testClassTabs = document.querySelector("#test-class-tabs");
 const testPanel = document.querySelector("#test-panel");
@@ -945,6 +971,7 @@ testPanel.addEventListener("click", (event) => {
   feedback.classList.toggle("feedback-incorrect", !correct);
   const score = [...testAnswers.values()].filter(Boolean).length;
   testPanel.querySelector("#test-score").textContent = `Правильно: ${score} з ${testLesson.questions.length}`;
+  updateDailyProgress(true);
 });
 
 const explainTopics = [
