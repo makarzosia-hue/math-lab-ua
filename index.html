@@ -17,9 +17,10 @@
         <span>математика<span class="brand-light">просто</span></span>
       </a>
       <nav class="main-nav" aria-label="Головна навігація">
-        <a href="#learn">Навчання</a>
-        <a href="#calculator">Калькулятор</a>
-        <a href="#graph">Графіки</a>
+        <button type="button" data-app-tab="learn">Навчання</button>
+        <button type="button" data-app-tab="calculator">Калькулятор</button>
+        <button type="button" data-app-tab="graph">Графіки</button>
+        <button type="button" data-app-tab="tests">Тести</button>
       </nav>
       <a class="top-cta" href="#learn">Почати вчитись <span aria-hidden="true">↗</span></a>
     </header>
@@ -63,11 +64,18 @@
         </div>
       </section>
 
+      <nav class="app-tabs page-width" aria-label="Розділи застосунку">
+        <button type="button" class="app-tab is-active" data-app-tab="learn"><span>01</span>Навчання</button>
+        <button type="button" class="app-tab" data-app-tab="calculator"><span>02</span>Калькулятор</button>
+        <button type="button" class="app-tab" data-app-tab="graph"><span>03</span>Графіки</button>
+        <button type="button" class="app-tab" data-app-tab="tests"><span>04</span>Тести</button>
+      </nav>
+
       <section class="topic-strip page-width" aria-label="Основні розділи математики">
         <span>ДОСЛІДЖУЙ</span><i>✳</i><b>Аналіз</b><i>✳</i><b>Алгебра</b><i>✳</i><b>Геометрія</b><i>✳</i><b>Графіки</b><i>✳</i><b>Інтеграли</b><i>✳</i>
       </section>
 
-      <section class="learning-section page-width" id="learn">
+      <section class="learning-section page-width app-view" id="learn" data-view="learn">
         <div class="section-heading">
           <div><div class="eyebrow">НАВЧАЛЬНІ ВКЛАДКИ</div><h2>Обери клас —<br><span>і вчися у своєму темпі.</span></h2></div>
           <p>У кожному класі є коротке пояснення,<br>розібраний приклад і тест для практики.</p>
@@ -86,7 +94,7 @@
         <div class="curriculum-panel" id="curriculum-panel" role="tabpanel" tabindex="0" aria-live="polite"></div>
       </section>
 
-      <section class="tools-section page-width" id="calculator">
+      <section class="tools-section page-width app-view" id="calculator" data-view="calculator" hidden>
         <div class="tools-intro">
           <div class="eyebrow">ІНСТРУМЕНТИ ДЛЯ ДОСЛІДЖЕННЯ</div>
           <h2>Не просто рахуй.<br><span>Розумій.</span></h2>
@@ -109,7 +117,7 @@
         </div>
       </section>
 
-      <section class="graph-section page-width" id="graph">
+      <section class="graph-section page-width app-view" id="graph" data-view="graph" hidden>
         <div class="graph-copy">
           <div class="eyebrow">ІНТЕРАКТИВНА МАЙСТЕРНЯ</div>
           <h2>Намалюй функцію.<br><span>Зрозумій її.</span></h2>
@@ -123,6 +131,24 @@
           </form>
         </div>
         <div class="graph-card"><div class="graph-card-head"><span>ГРАФІК ФУНКЦІЇ</span><span class="live-pill"><i></i> ЖИВИЙ</span></div><canvas id="function-graph" aria-label="Графік введеної функції"></canvas><div class="graph-card-foot"><span>← x →</span><span id="graph-label">y = sin(x)</span><span>↑ y</span></div></div>
+        <div class="graph-guide">
+          <div class="eyebrow">ЯК ВИЗНАЧИТИ ГРАФІК</div>
+          <div class="graph-guide-grid">
+            <article><span>1</span><h3>Склади таблицю</h3><p>Обери кілька значень x і підстав їх у формулу, щоб отримати y.</p></article>
+            <article><span>2</span><h3>Познач точки</h3><p>Кожна пара (x; y) — це точка в координатній площині.</p></article>
+            <article><span>3</span><h3>З’єднай плавно</h3><p>Познач точку перетину з осями та вершину, потім накресли плавну криву.</p></article>
+          </div>
+          <div class="graph-example"><b>Приклад: y = x² − 2</b><code>x = −2 → y = 2</code><code>x = 0 → y = −2</code><code>x = 2 → y = 2</code></div>
+        </div>
+      </section>
+
+      <section class="test-section page-width app-view" id="tests" data-view="tests" hidden>
+        <div class="section-heading">
+          <div><div class="eyebrow">ТРЕНУВАЛЬНІ ТЕСТИ</div><h2>Вибери клас —<br><span>перевір знання.</span></h2></div>
+          <p>Тест автоматично перевіряє кожну відповідь<br>та пояснює правильний результат.</p>
+        </div>
+        <div class="test-class-tabs" id="test-class-tabs" aria-label="Клас для тесту"></div>
+        <div class="test-panel" id="test-panel"></div>
       </section>
 
       <section class="closing page-width">

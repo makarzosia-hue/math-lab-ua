@@ -878,3 +878,71 @@ document.querySelector(".dialog-done").addEventListener("click", () => lessonDia
 lessonDialog.addEventListener("click", (event) => {
   if (event.target === lessonDialog) lessonDialog.close();
 });
+
+function openAppTab(name) {
+  document.querySelectorAll("[data-view]").forEach((view) => {
+    view.hidden = view.dataset.view !== name;
+  });
+  document.querySelectorAll(".app-tab").forEach((tab) => {
+    tab.classList.toggle("is-active", tab.dataset.appTab === name);
+  });
+  document.querySelectorAll(".main-nav [data-app-tab]").forEach((tab) => {
+    tab.classList.toggle("is-active", tab.dataset.appTab === name);
+  });
+  window.scrollTo({ top: document.querySelector(".app-tabs").offsetTop - 80, behavior: "smooth" });
+}
+
+document.querySelectorAll("[data-app-tab]").forEach((tab) => {
+  tab.addEventListener("click", () => openAppTab(tab.dataset.appTab));
+});
+
+const testClassTabs = document.querySelector("#test-class-tabs");
+const testPanel = document.querySelector("#test-panel");
+let testLesson = gradeLessons[0];
+let testAnswers = new Map();
+
+function renderTest(lesson) {
+  testLesson = lesson;
+  testAnswers = new Map();
+  testPanel.innerHTML = `
+    <div class="quiz-heading"><div><div class="eyebrow">ТЕСТ · ${lesson.tab}</div><h3>${lesson.topic}</h3></div><span class="quiz-score" id="test-score">Правильно: 0 з ${lesson.questions.length}</span></div>
+    <div class="quiz-grid">${lesson.questions.map((question, index) => `
+      <fieldset class="quiz-question" data-test-question="${index}">
+        <legend>${index + 1}. ${question.q}</legend>
+        <div class="quiz-options">${question.options.map((option, optionIndex) => `<button type="button" class="quiz-option" data-test-option="${optionIndex}" data-test-question="${index}">${option}</button>`).join("")}</div>
+        <p class="quiz-feedback" id="test-feedback-${index}" aria-live="polite"></p>
+      </fieldset>`).join("")}</div>`;
+}
+
+testClassTabs.innerHTML = gradeLessons.map((lesson, index) => `<button type="button" class="test-class-tab ${index === 0 ? "is-active" : ""}" data-test-class="${lesson.id}">${lesson.tab}</button>`).join("");
+renderTest(testLesson);
+
+testClassTabs.addEventListener("click", (event) => {
+  const tab = event.target.closest("[data-test-class]");
+  if (!tab) return;
+  testClassTabs.querySelectorAll(".test-class-tab").forEach((item) => item.classList.toggle("is-active", item === tab));
+  renderTest(gradeLessons.find((lesson) => lesson.id === tab.dataset.testClass) || testLesson);
+});
+
+testPanel.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-test-option]");
+  if (!button) return;
+  const index = Number(button.dataset.testQuestion);
+  if (testAnswers.has(index)) return;
+  const question = testLesson.questions[index];
+  const selected = Number(button.dataset.testOption);
+  const correct = selected === question.answer;
+  testAnswers.set(index, correct);
+  const fieldset = testPanel.querySelector(`[data-test-question="${index}"]`);
+  fieldset.querySelectorAll(".quiz-option").forEach((option) => {
+    option.disabled = true;
+    if (Number(option.dataset.testOption) === question.answer) option.classList.add("is-correct");
+    else if (option === button && !correct) option.classList.add("is-incorrect");
+  });
+  const feedback = testPanel.querySelector(`#test-feedback-${index}`);
+  feedback.textContent = `${correct ? "Правильно!" : "Неправильно."} ${question.why}`;
+  feedback.classList.toggle("feedback-correct", correct);
+  feedback.classList.toggle("feedback-incorrect", !correct);
+  const score = [...testAnswers.values()].filter(Boolean).length;
+  testPanel.querySelector("#test-score").textContent = `Правильно: ${score} з ${testLesson.questions.length}`;
+});
